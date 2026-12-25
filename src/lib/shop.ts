@@ -69,16 +69,19 @@ export async function getProducts(): Promise<Product[]> {
 
     if (data && data.length > 0) {
       // Namma database data-va website-ku yetha madhiri maathrom
-      return data.map((item: any) => ({
+            return data.map((item: any) => ({
         ...fallbackProducts()[0], // UI break aagama irukka dummy details
         id: item.id,
+        slug: item.slug || fallbackProducts()[0].slug,
         name: item.name,
         family: item.name,
+        tagline: item.description || fallbackProducts()[0].tagline,
         description: item.description,
         price: item.price,
-          mrp: item.mrp,
-          badge: item.badge,
-          packLabel: item.pack_label,
+        mrp: item.mrp,
+        badge: item.badge,
+        packLabel: item.pack_label,
+        available: item.available ?? true,
         image: item.image_url || fallbackProducts()[0].image
       }));
     }
