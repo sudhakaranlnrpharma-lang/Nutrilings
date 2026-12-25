@@ -46,6 +46,7 @@ export default function ShopBrowser({ products }: { products: Product[] }) {
 
   const visible = useMemo(() => {
     let rows = products.filter((p) => {
+            if (!packs.length && !p.slug?.includes("250g")) return false;
       if (inStockOnly && !p.available) return false;
       if (packs.length && !packs.some((id) => matchPack(id, p))) return false;
       if (prices.length) {
@@ -211,7 +212,7 @@ export default function ShopBrowser({ products }: { products: Product[] }) {
             className="mt-8 grid gap-6 sm:grid-cols-2 xl:grid-cols-3"
           >
             {visible.map((p, i) => (
-              <ProductCard key={p.slug} product={p} index={i} />
+              <ProductCard key={p.slug} product={p} allProducts={products} index={i} />
             ))}
           </motion.div>
         )}
