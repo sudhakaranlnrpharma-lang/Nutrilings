@@ -98,40 +98,11 @@ export default async function HomePage() {
           </span>
         </div>
 
-        <div className="mx-auto grid max-w-[1240px] items-center gap-8 px-4 pb-16 pt-10 sm:px-6 lg:grid-cols-12 lg:pb-24 lg:pt-16 lg:pl-20">
-          <HeroCopy
-  slug={heroProduct.slug}
-  price={heroProduct.price}
-  mrp={heroProduct.mrp}
-  badge={heroProduct.badge ?? "fresh batch"}
-  rating={avgRating}
-  reviewCount={reviews.length}
-/>
-          <div className="relative lg:col-span-5 lg:-ml-16">
-            <Reveal delay={0.1} y={40}>
-              <div className="grain relative overflow-hidden border border-ink/25 shadow-[0_50px_80px_-50px_rgba(20,48,21,0.95)]">
-                <img
-                  src="images/hero-pouch.jpg"
-                  alt="Nutrilings Palmyra Tuber Health Mix pouch beside fresh palmyra sprouts"
-                  className="aspect-[4/5] w-full object-cover"
-                  loading="eager"
-                />
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-palm-3/90 to-transparent p-5">
-                  <div>
-                    <p className="eyebrow text-gold">Family Health Mix</p>
-                    <p className="font-display text-2xl text-kraft">
-                      Sprouted goodness
-                    </p>
-                  </div>
-                  <p className="tabular font-display text-3xl text-kraft">
-                    250 g
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-            <div className="absolute -left-6 -top-6 hidden h-24 w-24 rounded-full border border-dashed border-gold lg:block" />
-          </div>
-        </div>
+              <HeroCopy
+          products={featured}
+          rating={avgRating}
+          reviewCount={reviews.length}
+        />
       </section>
 
       {/* ---------- TICKER ---------- */}
