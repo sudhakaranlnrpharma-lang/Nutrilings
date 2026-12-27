@@ -133,32 +133,36 @@ export default function HeroCopy({
             </div>
           </div>
 
-          {/* RIGHT IMAGE */}
+                    {/* RIGHT IMAGE */}
           <div className="relative mx-auto w-full max-w-[260px] sm:max-w-[300px] md:col-span-5 md:max-w-[360px]">
-            <div className="grain relative overflow-hidden rounded-2xl border border-ink/20 shadow-[0_30px_60px_-30px_rgba(20,48,21,0.4)]">
-              <img
-                src={heroImg}
-                alt={current.name}
-                className="aspect-square w-full object-cover"
-                loading="eager"
-              />
-              <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-palm-3/85 via-palm-3/40 to-transparent p-3.5 md:p-5">
-                <div>
-                  <p className="eyebrow text-[0.6rem] text-gold md:text-xs">
-                    {current.name}
-                  </p>
-                  <p className="font-display text-lg leading-tight text-kraft md:text-2xl">
-                    {isKarupatti ? "Traditional Palm Jaggery" : "Sprouted goodness"}
+            <Link
+              href={`/product/${current.slug}`}
+              className="group block cursor-pointer"
+            >
+              <div className="grain relative overflow-hidden rounded-2xl border border-ink/20 shadow-[0_30px_60px_-30px_rgba(20,48,21,0.4)] transition-transform duration-300 group-hover:scale-[1.02]">
+                <img
+                  src={heroImg}
+                  alt={current.name}
+                  className="aspect-square w-full object-cover"
+                  loading="eager"
+                />
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 bg-gradient-to-t from-palm-3/85 via-palm-3/40 to-transparent p-3.5 md:p-5">
+                  <div>
+                    <p className="eyebrow text-[0.6rem] text-gold md:text-xs">
+                      {current.name}
+                    </p>
+                    <p className="font-display text-lg leading-tight text-kraft md:text-2xl">
+                      {isKarupatti ? "Traditional Palm Jaggery" : "Sprouted goodness"}
+                    </p>
+                  </div>
+                  <p className="tabular whitespace-nowrap font-display text-xl text-kraft md:text-3xl">
+                    250 g
                   </p>
                 </div>
-                <p className="tabular whitespace-nowrap font-display text-xl text-kraft md:text-3xl">
-                  250 g
-                </p>
               </div>
-            </div>
+            </Link>
           </div>
-        </motion.div>
-      </AnimatePresence>
+
 
       {/* SLIDE DOTS */}
       {products.length > 1 && (
