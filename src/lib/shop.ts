@@ -92,17 +92,8 @@ export async function getProducts(): Promise<Product[]> {
   
 }
 export async function getProduct(slug: string): Promise<Product | null> {
-  try {
-    const rows = await db
-      .select()
-      .from(products)
-      .where(eq(products.slug, slug))
-      .limit(1);
-    if (rows[0]) return rows[0];
-  } catch {
-    /* fall through to static catalogue */
-  }
-  return fallbackProducts().find((p) => p.slug === slug) ?? null;
+  const all = await getProducts();
+  return all.find((p) => p.slug === slug) ?? null;
 }
 
 export async function getReviews(family: string): Promise<Review[]> {
