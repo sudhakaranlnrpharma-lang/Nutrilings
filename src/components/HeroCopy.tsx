@@ -61,10 +61,10 @@ export default function HeroCopy({
           animate={{ opacity: 1, x: 0 }}
           exit={{ opacity: 0, x: -30 }}
           transition={{ duration: 0.45, ease: "easeInOut" }}
-          className="grid items-center gap-8 lg:grid-cols-12"
+          className="grid items-center gap-8 md:grid-cols-12"
         >
           {/* LEFT COPY */}
-          <div className="relative z-10 lg:col-span-7">
+          <div className="relative z-10 md:col-span-7">
             {offerPercent > 0 && (
               <div className="animate-swing absolute right-2 top-0 z-20 flex w-20 flex-col items-center rounded-b-2xl bg-orange px-2 pb-3 pt-4 shadow-2xl sm:right-12">
                 <div className="absolute left-1/2 top-2 h-3 w-3 -translate-x-1/2 rounded-full bg-[#e8e4d8] shadow-inner" />
@@ -133,13 +133,13 @@ export default function HeroCopy({
             </div>
           </div>
 
-          {/* RIGHT IMAGE */}
-          <div className="relative lg:col-span-5 lg:-ml-8">
-            <div className="grain relative overflow-hidden border border-ink/25 shadow-[0_50px_80px_-50px_rgba(20,48,21,0.45)]">
+                    {/* RIGHT IMAGE */}
+          <div className="relative mx-auto w-full max-w-[290px] sm:max-w-[330px] md:col-span-5 md:max-w-[360px]">
+            <div className="grain relative overflow-hidden rounded-2xl border border-ink/20 shadow-[0_30px_60px_-30px_rgba(20,48,21,0.4)]">
               <img
                 src={heroImg}
                 alt={current.name}
-                className="aspect-[4/5] w-full object-cover"
+                className="aspect-square w-full object-cover"
                 loading="eager"
               />
               <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 bg-gradient-to-t from-palm-3/85 via-palm-3/40 to-transparent p-5">
