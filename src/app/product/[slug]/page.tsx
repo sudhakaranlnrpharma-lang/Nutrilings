@@ -31,9 +31,22 @@ export default async function ProductPage({ params }: Params) {
     getProducts(),
     getReviews(product.family),
   ]);
-  const siblings = all.filter(
-    (p) => p.family === product.family && p.slug !== product.slug,
-  );
+    const isKarupatti = product.slug.toLowerCase().includes("karupatti");
+  const siblings = all.filter((p) => {
+    if (p.slug === product.slug) return false;
+    const pIsKarupatti = p.slug.toLowerCase().includes("karupatti");
+    return isKarupatti ? pIsKarupatti : !pIsKarupatti;
+  });
+  const galleryImages = isKarupatti
+    ? [
+        "/images/karupatti.jpg",
+        "/images/karupatti-2.jpg",
+        "/images/karupatti-3.jpg",
+        "/images/karupatti-4.jpg",
+      ]
+    : (product.images || []).map((img) =>
+        img.startsWith("/") || img.startsWith("http") ? img : `/${img}`
+      );
   const packs = [
     ...all.filter((p) => p.family === product.family).map((p) => p.packLabel),
   ];
@@ -60,7 +73,7 @@ export default async function ProductPage({ params }: Params) {
       <section className="mx-auto max-w-[1240px] px-4 py-10 sm:px-6 lg:py-16">
         <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           <div>
-            <Gallery images={product.images} alt={product.name} />
+            <Gallery images={galleryImages} alt={product.name} />
           </div>
 
           <div>
