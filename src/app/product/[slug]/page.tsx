@@ -112,28 +112,30 @@ export default async function ProductPage({ params }: Params) {
             <div className="mt-7">
               <BuyPanel product={product} />
             </div>
-
+ 
             <div className="mt-6">
-              <p className="eyebrow mb-3 text-ink-2">Choose your pack</p>
-              <div className="flex flex-wrap gap-2">
+            <p className="eyebrow mb-3 text-ink-2">Choose your pack</p>
+            <div className="flex flex-wrap gap-2">
+              <Link
+                href={`/product/${product.slug}`}
+                scroll={false}
+                aria-current="page"
+                className="rounded-full border border-palm bg-palm px-4 py-2 text-[0.76rem] font-semibold text-kraft"
+              >
+                {product.packLabel} · current
+              </Link>
+              {siblings.map((s) => (
                 <Link
-                  href={`/product/${product.slug}`}
-                  aria-current="page"
-                  className="rounded-full border border-palm bg-palm px-4 py-2 text-[0.76rem] font-semibold text-kraft"
+                  key={s.slug}
+                  href={`/product/${s.slug}`}
+                  scroll={false}
+                  className="rounded-full border border-ink/30 px-4 py-2 text-[0.76rem] font-semibold text-ink-2 transition-colors hover:border-palm hover:text-palm"
                 >
-                  {product.packLabel} · current
+                  {s.packLabel}
                 </Link>
-                {siblings.map((s) => (
-                  <Link
-                    key={s.slug}
-                    href={`/product/${s.slug}`}
-                    className="rounded-full border border-ink/30 px-4 py-2 text-[0.76rem] font-semibold text-ink-2 transition-colors hover:border-palm hover:text-palm"
-                  >
-                    {s.packLabel}
-                  </Link>
-                ))}
-              </div>
+              ))}
             </div>
+          </div>
 
             <div className="mt-8 border border-ink/20 bg-paper p-6">
               <p className="eyebrow text-orange">About this pouch</p>
@@ -147,25 +149,85 @@ export default async function ProductPage({ params }: Params) {
         </div>
       </section>
 
-      {/* ingredients */}
+            {/* ingredients / karupatti benefits */}
       <section className="border-y border-ink/25 surface-paper py-16 lg:py-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
-          <div className="mx-auto max-w-2xl text-center">
-            <p className="eyebrow text-orange">What is inside</p>
-            <h2 className="mt-3 font-display text-4xl text-palm sm:text-5xl">
-              The wheel from the pouch
-            </h2>
-            <p className="mt-4 text-ink-2">
-              Sprouted, sun-dried and stone-ground in that order. Hover or tap a
-              node to read its job in the mix.
-            </p>
-          </div>
-          <div className="mt-12">
-            <IngredientWheel
-              ingredients={product.ingredients}
-              centerImage="images/palmyra-tubers.jpg"
-            />
-          </div>
+          {isKarupatti ? (
+            <>
+              <div className="mx-auto max-w-2xl text-center">
+                <p className="eyebrow text-orange">Pure Palm Goodness</p>
+                <h2 className="mt-3 font-display text-4xl text-palm sm:text-5xl">
+                  Health benefits of Karupatti
+                </h2>
+                <p className="mt-4 text-ink-2">
+                  Traditionally slow-boiled from fresh Ramanathapuram palm sap
+                  (pathaneer) — unrefined, mineral-rich, and 100% chemical-free.
+                </p>
+              </div>
+              <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                {[
+                  {
+                    title: "Rich in Iron & Minerals",
+                    body: "Naturally packed with iron, magnesium, and potassium that help support healthy haemoglobin levels and daily stamina.",
+                  },
+                  {
+                    title: "Aids Smooth Digestion",
+                    body: "A time-tested post-meal sweetener that activates digestive enzymes and helps cleanse the stomach naturally.",
+                  },
+                  {
+                    title: "Natural Immunity Booster",
+                    body: "Loaded with antioxidants and trace nutrients from pure palm sap that help protect against seasonal colds and cough.",
+                  },
+                  {
+                    title: "Steady, Natural Energy",
+                    body: "Releases energy slowly compared to refined white sugar, keeping you active without sudden energy crashes.",
+                  },
+                  {
+                    title: "100% Chemical-Free",
+                    body: "Zero preservatives, zero bleaching agents, and no added white sugar — just pure, authentic palm jaggery.",
+                  },
+                  {
+                    title: "Ideal Everyday Sweetener",
+                    body: "Adds deep caramel flavour and nutrition to filter coffee, sukku malli kaapi, porridges, and traditional sweets.",
+                  },
+                ].map((item, i) => (
+                  <div
+                    key={item.title}
+                    className="border border-ink/20 bg-kraft/40 p-6"
+                  >
+                    <p className="tabular font-display text-2xl text-orange">
+                      0{i + 1}
+                    </p>
+                    <h3 className="mt-2 font-display text-xl text-palm">
+                      {item.title}
+                    </h3>
+                    <p className="mt-2 text-[0.94rem] leading-relaxed text-ink-2">
+                      {item.body}
+                    </p>
+                  </div>
+                ))}
+              </div>
+            </>
+          ) : (
+            <>
+              <div className="mx-auto max-w-2xl text-center">
+                <p className="eyebrow text-orange">What is inside</p>
+                <h2 className="mt-3 font-display text-4xl text-palm sm:text-5xl">
+                  The wheel from the pouch
+                </h2>
+                <p className="mt-4 text-ink-2">
+                  Sprouted, sun-dried and stone-ground in that order. Hover or
+                  tap a node to read its job in the mix.
+                </p>
+              </div>
+              <div className="mt-12">
+                <IngredientWheel
+                  ingredients={product.ingredients}
+                  centerImage="/images/palmyra-tubers.jpg"
+                />
+              </div>
+            </>
+          )}
         </div>
       </section>
 
