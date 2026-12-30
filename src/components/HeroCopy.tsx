@@ -133,7 +133,7 @@ export default function HeroCopy({
             </div>
           </div>
 
-                    {/* RIGHT IMAGE */}
+          {/* RIGHT IMAGE */}
           <div className="relative mx-auto w-full max-w-[260px] sm:max-w-[300px] md:col-span-5 md:max-w-[360px]">
             <Link
               href={`/product/${current.slug}`}
@@ -152,7 +152,9 @@ export default function HeroCopy({
                       {current.name}
                     </p>
                     <p className="font-display text-lg leading-tight text-kraft md:text-2xl">
-                      {isKarupatti ? "Traditional Palm Jaggery" : "Sprouted goodness"}
+                      {isKarupatti
+                        ? "Traditional Palm Jaggery"
+                        : "Sprouted goodness"}
                     </p>
                   </div>
                   <p className="tabular whitespace-nowrap font-display text-xl text-kraft md:text-3xl">
@@ -162,7 +164,8 @@ export default function HeroCopy({
               </div>
             </Link>
           </div>
-
+        </motion.div>
+      </AnimatePresence>
 
       {/* SLIDE DOTS */}
       {products.length > 1 && (
