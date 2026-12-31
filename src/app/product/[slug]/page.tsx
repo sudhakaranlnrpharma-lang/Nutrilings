@@ -149,7 +149,7 @@ export default async function ProductPage({ params }: Params) {
         </div>
       </section>
 
-            {/* ingredients / karupatti benefits */}
+               {/* ingredients / karupatti benefits */}
       <section className="border-y border-ink/25 surface-paper py-16 lg:py-24">
         <div className="mx-auto max-w-[1240px] px-4 sm:px-6">
           {isKarupatti ? (
@@ -157,7 +157,7 @@ export default async function ProductPage({ params }: Params) {
               <div className="mx-auto max-w-2xl text-center">
                 <p className="eyebrow text-orange">Pure Palm Goodness</p>
                 <h2 className="mt-3 font-display text-4xl text-palm sm:text-5xl">
-                  Health benefits of Karupatti
+                  Why choose Karupatti
                 </h2>
                 <p className="mt-4 text-ink-2">
                   Traditionally slow-boiled from fresh Ramanathapuram palm sap
@@ -167,28 +167,28 @@ export default async function ProductPage({ params }: Params) {
               <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                 {[
                   {
-                    title: "Rich in Iron & Minerals",
-                    body: "Naturally packed with iron, magnesium, and potassium that help support healthy haemoglobin levels and daily stamina.",
+                    title: "Traditional Palm Sweetener",
+                    body: "Made from the sap of Palmyra palm trees, palm jaggery is a traditional sweetener with a rich, distinctive taste.",
                   },
                   {
-                    title: "Aids Smooth Digestion",
-                    body: "A time-tested post-meal sweetener that activates digestive enzymes and helps cleanse the stomach naturally.",
+                    title: "Contains Natural Minerals",
+                    body: "Provides small amounts of naturally occurring minerals such as iron, potassium, calcium and magnesium.",
                   },
                   {
-                    title: "Natural Immunity Booster",
-                    body: "Loaded with antioxidants and trace nutrients from pure palm sap that help protect against seasonal colds and cough.",
+                    title: "Less Refined Alternative",
+                    body: "Traditionally prepared with less industrial refining than regular white sugar.",
                   },
                   {
-                    title: "Steady, Natural Energy",
-                    body: "Releases energy slowly compared to refined white sugar, keeping you active without sudden energy crashes.",
+                    title: "Rich Traditional Flavour",
+                    body: "Offers a unique earthy aroma, deep caramel-like flavour and natural sweetness.",
                   },
                   {
-                    title: "100% Chemical-Free",
-                    body: "Zero preservatives, zero bleaching agents, and no added white sugar — just pure, authentic palm jaggery.",
+                    title: "Versatile in Everyday Cooking",
+                    body: "Can be used in traditional sweets, desserts, beverages, porridge and everyday recipes.",
                   },
                   {
-                    title: "Ideal Everyday Sweetener",
-                    body: "Adds deep caramel flavour and nutrition to filter coffee, sukku malli kaapi, porridges, and traditional sweets.",
+                    title: "Traditional Heritage",
+                    body: "Represents the traditional craftsmanship and food culture of Tamil Nadu's Palmyra palm communities.",
                   },
                 ].map((item, i) => (
                   <div
@@ -241,7 +241,21 @@ export default async function ProductPage({ params }: Params) {
             </h2>
             <table className="mt-6 w-full border-collapse text-left">
               <tbody>
-                {product.nutrition.map((row, i) => (
+                {(isKarupatti
+                  ? [
+                      { label: "Energy", value: "350–380 kcal" },
+                      { label: "Carbohydrates", value: "85–95 g" },
+                      { label: "Total Sugars", value: "80–90 g" },
+                      { label: "Protein", value: "0.5–1.5 g" },
+                      { label: "Fat", value: "0–0.5 g" },
+                      { label: "Calcium", value: "40–100 mg" },
+                      { label: "Iron", value: "1–5 mg" },
+                      { label: "Potassium", value: "100–500 mg" },
+                      { label: "Magnesium", value: "20–70 mg" },
+                      { label: "Phosphorus", value: "5–30 mg" },
+                    ]
+                  : product.nutrition
+                ).map((row, i) => (
                   <tr
                     key={row.label}
                     className={`border-b border-ink/20 ${
@@ -262,17 +276,41 @@ export default async function ProductPage({ params }: Params) {
               </tbody>
             </table>
             <p className="mt-4 text-[0.8rem] text-ink-2">
-              Indicative values for a 100 g sample tested at a NABL laboratory.
+              {isKarupatti
+                ? "Approximate nutritional values per 100 g. Natural variations may occur by batch."
+                : "Indicative values for a 100 g sample tested at a NABL laboratory."}
             </p>
           </div>
 
           <div>
-            <p className="eyebrow text-orange">Preparation</p>
+            <p className="eyebrow text-orange">
+              {isKarupatti ? "Everyday uses" : "Preparation"}
+            </p>
             <h2 className="mt-3 font-display text-4xl text-palm">
-              How to make it
+              {isKarupatti ? "How to use it" : "How to make it"}
             </h2>
             <ol className="mt-6 border-t border-ink/25">
-              {product.prepare.map((step, i) => (
+              {(isKarupatti
+                ? [
+                    {
+                      title: "Coffee, Tea & Sukku Malli Kaapi",
+                      body: "Add grated or crushed karupatti directly to hot filter coffee, black tea, or sukku malli kaapi for a rich, caramel-like sweetness.",
+                    },
+                    {
+                      title: "Health Mix & Porridges",
+                      body: "Stir into warm Nutrilings Health Mix, ragi kanji, or oatmeal as a traditional unrefined alternative to white sugar.",
+                    },
+                    {
+                      title: "Traditional Sweets & Payasam",
+                      body: "Melt with a little warm water, strain, and use in payasam, pongal, kozhukattai, paniyaram, or homemade laddoos.",
+                    },
+                    {
+                      title: "Easy Prep & Storage",
+                      body: "Grate or crush into powder before use for quick dissolving. Store in an airtight container in a cool, dry place away from moisture.",
+                    },
+                  ]
+                : product.prepare
+              ).map((step, i) => (
                 <li
                   key={step.title}
                   className="flex gap-5 border-b border-ink/25 py-5"
@@ -294,7 +332,7 @@ export default async function ProductPage({ params }: Params) {
           </div>
         </div>
       </section>
-
+       
       {/* reviews */}
       <div className="pb-16 lg:pb-24">
         <ReviewsSection family={product.family} reviews={reviews} packs={packs} />
